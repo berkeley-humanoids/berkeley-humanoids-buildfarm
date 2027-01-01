@@ -40,5 +40,6 @@ deps/mujoco_ros2_control
 # --- robot description ---
 # TEMPORARY HOME. We author lite_description. By the rule in README.md it
 # belongs to Berkeley-Humanoids/Lite-Description. It stays here until that
-# repository can publish it. A move before then would leave it unpublished.
-deps/lite_description
+# repository can publish it. Not built until its package.xml has a version after
+# 0.5.0: the 0.5.0 in the channel has other content. Then move rev too.
+# deps/lite_description

@@ -35,8 +35,8 @@ RoboStack takes it.
 
 > **`lite_description` is here temporarily.** We author it, so it belongs to
 > `Berkeley-Humanoids/Lite-Description`. It stays here until that repository has
-> a publish workflow, because removing it first would stop it reaching the
-> channel.
+> a publish workflow. It is not built now: the 0.5.0 in the channel has other
+> content, so its `package.xml` needs a new version first.
 
 ## No sources are cloned
 
@@ -46,7 +46,7 @@ source of the package:
 ```toml
 [package.build.source]
 git = "https://github.com/Berkeley-Humanoids/mujoco_sim_ros2.git"
-branch = "main"
+rev = "<full commit>"  # branch: main
 
 [package.build.backend]
 name = "pixi-build-ros"
@@ -101,8 +101,8 @@ cd /tmp/consume && pixi add ros-jazzy-mujoco-sim-ros2
 
 ## Add a package
 
-1. Create `deps/<name>/pixi.toml` with the block shown above. Pin `rev` to a
-   commit. Use `branch` only for a repository that we control.
+1. Create `deps/<name>/pixi.toml` with the block shown above. `rev` is the same
+   commit as in the `.repos` file of the product repository.
 2. Add the path to `packages.txt`, **after everything it needs**.
 3. Run `pixi run package` and check that it builds.
 4. Open a pull request. The merge to `main` builds and uploads it.
@@ -123,22 +123,27 @@ Berkeley-Humanoids-Buildfarm/
 ├── packages.txt          # what the buildfarm builds, in dependency order
 ├── local-channel/        # committed empty index, filled during a build
 ├── deps/                 # one manifest per package, each naming a git source
-├── recipes/              # rattler-build recipes for packages that are not ROS packages
+├── recipes/              # rattler-build recipes, where pixi-build-ros does not fit
 └── scripts/              # build, publish
 ```
 
 ## Constraints
 
-### A moved fork needs a new version
+### A rebuild needs a new version or build number
 
-The upload skips a package that the channel already holds, and never replaces
-one. A rebuild at an unchanged version therefore publishes nothing and reports
-success.
+The upload skips a file name that the channel already holds, and reports
+success. The name holds the version and the build number.
 
-This matters for a fork that follows `branch = "main"`. If you patch the fork
-but leave its `package.xml` version alone, the buildfarm rebuilds it and the
-upload drops the result. **Raise the version in the fork's `package.xml` with
-every patch.** We own those forks, so this costs one line.
+- **A change in a fork:** raise the version in its `package.xml`, move `rev`, and
+  delete the build number.
+- **A rebuild at an unchanged version:** raise `build-number` in
+  `[package.build]` of the manifest, or `number` in the recipe. This is necessary
+  for each new `ros2-distro-mutex` of RoboStack, because a package installs only
+  with the mutex that it was built with. Do it for every package in
+  `packages.txt`.
+
+The merge to `main` builds and uploads the packages. No build runs on a
+schedule.
 
 ### A chain builds in one run, through ./local-channel
 
