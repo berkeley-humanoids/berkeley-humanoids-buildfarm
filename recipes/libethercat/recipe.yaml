@@ -1,5 +1,5 @@
 # IgH EtherLab EtherCAT master, userspace library only (libethercat + ecrt.h).
-# The ethercat_* packages link against it. packages.txt builds it first.
+# The ethercat_* packages link against it.
 #
 # --disable-kernel keeps the userspace library only. The kernel module and the
 # master daemon are specific to a real-time kernel, so this recipe does not
@@ -8,7 +8,6 @@
 schema_version: 1
 
 context:
-  # The stable-1.5 branch reports master version 1.5.2 at runtime.
   version: "1.5.2"
 
 package:
@@ -16,9 +15,6 @@ package:
   version: ${{ version }}
 
 source:
-  # Use `branch:`, not `rev:`. `rev:` expects a commit SHA, and a branch name
-  # there leaves an empty work tree. Pin a tag or a SHA if stable-1.5 starts to
-  # drift.
   - git: https://gitlab.com/etherlab.org/ethercat.git
     branch: stable-1.5
 
@@ -62,9 +58,8 @@ about:
     The application-interface library of the IgH EtherLab EtherCAT master.
     Provides libethercat and ecrt.h, which ethercat_driver_ros2 links against.
     Userspace only (no kernel module / master daemon).
-  # The master is GPL-2.0. The userspace application library is LGPL-2.1, so
-  # applications may link it. CONFIRM this against the upstream COPYING.LESSER
-  # before publishing.
+  # Not built. Before it returns: a tag in place of the branch and the same
+  # number in version, --disable-tool, license LGPL-2.1-only.
   license: LGPL-2.1-or-later
   license_file: COPYING.LESSER
   repository: https://gitlab.com/etherlab.org/ethercat

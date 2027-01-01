@@ -147,8 +147,7 @@ package can therefore build only against what a channel already holds.
 result into `./local-channel` and indexes it. The workspace lists that directory
 as its first channel, so the next package in `packages.txt` builds against
 everything above it. A whole chain therefore builds in one run:
-`libethercat` into `ethercat_interface` into the rest, and `mujoco_ament` into
-`mujoco_sim_ros2` into `mujoco_ros2_control`.
+`mujoco_ament` into `mujoco_sim_ros2` into `mujoco_ros2_control`.
 
 **The order of `packages.txt` matters.** Put a package after everything it needs.
 
