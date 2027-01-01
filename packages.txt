@@ -33,7 +33,7 @@
 # --- MuJoCo simulation ---
 # mujoco_ament downloads the MuJoCo archive during the build, so the build needs
 # network access. rattler-build permits this.
-deps/mujoco_ament
+recipes/mujoco_ament
 deps/mujoco_sim_ros2
 deps/mujoco_ros2_control
 

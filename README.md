@@ -62,6 +62,10 @@ version, and the dependencies from the upstream `package.xml` in that
 subdirectory. Upstream needs no manifest of its own, and this repository holds
 no copy of any source.
 
+`mujoco_ament` has a rattler-build recipe instead. Its source has no license
+text, and pixi ignores `license-file` for a git source. The recipe installs the
+license of MuJoCo and its `THIRD_PARTY_NOTICES`.
+
 To debug a build, point the manifest at a local checkout for a moment. Change
 the source block to `path = "/path/to/checkout"` and build again.
 
@@ -109,8 +113,7 @@ manifest. Two cases occur:
 - A CMake `find_package()` or `find_library()` dependency that is not a rosdep.
   Add it to `[package.host-dependencies]`, as `ethercat_interface` does for
   `libethercat`.
-- A build tool. Add it to `[package.build-dependencies]`, as `mujoco_ament` does
-  for `patchelf`.
+- A build tool. Add it to `[package.build-dependencies]`.
 
 ## Layout
 

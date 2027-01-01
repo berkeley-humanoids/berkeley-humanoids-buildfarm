@@ -1,0 +1,45 @@
+# The binary release of MuJoCo as an ament package. This recipe does not use
+# pixi-build-ros, because pixi ignores license-file for a git source.
+
+schema_version: 1
+
+context:
+  version: "1.1.0" # the version in package.xml
+
+package:
+  name: ros-jazzy-mujoco-ament
+  version: ${{ version }}
+
+source:
+  - git: https://github.com/qiayuanl/mujoco_ament.git
+    rev: 60ef6c463b9c1cf004537e18fc881e7ed4d159ce # branch: master
+  # The archive of MuJoCo has no license text.
+  - url: https://raw.githubusercontent.com/google-deepmind/mujoco/3.2.7/LICENSE
+    sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+
+build:
+  number: 1
+  script:
+    - cmake -G Ninja -S . -B build ${CMAKE_ARGS} -DBUILD_TESTING=OFF
+    - cmake --build build --target install
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - cmake
+    - ninja
+    - patchelf # rattler-build relinks libmujoco.so with it
+  host:
+    - ros-jazzy-ament-cmake
+    - ros2-distro-mutex
+  run:
+    - ros2-distro-mutex
+
+about:
+  homepage: https://github.com/qiayuanl/mujoco_ament
+  summary: MuJoCo 3.2.7 as an ament package
+  license: Apache-2.0
+  license_file:
+    - LICENSE
+    - build/download/THIRD_PARTY_NOTICES
