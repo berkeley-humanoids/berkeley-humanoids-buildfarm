@@ -1,9 +1,6 @@
-[package.build]
-build-number = 1 # Raise it for a rebuild at an unchanged version.
-
 [package.build.source]
 git = "https://github.com/Berkeley-Humanoids/mujoco_sim_ros2.git"
-rev = "6f7f596b93889084d8f49f2d4a3593447cd5abe4"  # branch: main
+rev = "ebefa38194bfe84aa947cb1fa5606068c2088425"  # branch: main
 
 [package.build.backend]
 name = "pixi-build-ros"

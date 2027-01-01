@@ -1,9 +1,6 @@
-[package.build]
-build-number = 1 # Raise it for a rebuild at an unchanged version.
-
 [package.build.source]
 git = "https://github.com/Berkeley-Humanoids/mujoco_ros2_control.git"
-rev = "72ba8fb324b82465945fcfe704029fa01660f7e9"  # branch: main
+rev = "6146aa34a63a62f16ea1e365bf48c84d5999010b"  # branch: main
 subdirectory = "mujoco_ros2_control"
 
 [package.build.backend]
