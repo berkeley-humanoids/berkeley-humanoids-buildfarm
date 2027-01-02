@@ -24,6 +24,9 @@ seed_local_channel() {
 # working tree clean.
 seed_local_channel
 mkdir -p output
+# rattler-build clones sources into output/. Without this marker, pixi-build-ros
+# takes them for packages of this workspace.
+touch output/COLCON_IGNORE
 
 while read -r package; do
   echo "::group::build $package ($platform)"
@@ -32,7 +35,8 @@ while read -r package; do
     pixi build --path "$package/pixi.toml" -o output --target-platform "$platform"
   else
     rattler-build build --recipe "$package/recipe.yaml" --output-dir output \
-      --target-platform "$platform"
+      --target-platform "$platform" \
+      -c https://prefix.dev/robostack-jazzy -c https://prefix.dev/conda-forge
   fi
   # pixi writes into output/. rattler-build writes into output/<platform>/.
   find output -name '*.conda' -exec cp -n {} "local-channel/$platform/" \;

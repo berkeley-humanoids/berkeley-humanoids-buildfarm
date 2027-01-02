@@ -1,6 +1,6 @@
 [package.build.source]
 git = "https://github.com/Berkeley-Humanoids/mujoco_ros2_control.git"
-branch = "main" # Our fork. Raise its package.xml version when you patch it.
+rev = "6146aa34a63a62f16ea1e365bf48c84d5999010b"  # branch: main
 subdirectory = "mujoco_ros2_control"
 
 [package.build.backend]

@@ -5,8 +5,7 @@
 #   uses OIDC trusted publishing instead.
 #
 # --skip-existing never replaces a package that the channel already holds. A
-# rebuild at an unchanged version therefore publishes nothing, and still reports
-# success.
+# rebuild at an unchanged version needs a new build number.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

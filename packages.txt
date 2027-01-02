@@ -7,10 +7,8 @@
 # everything that it needs.
 
 # --- EtherCAT hardware ---
-# libethercat builds cleanly, and the ethercat_* packages will need it.
-recipes/libethercat
-
-# The ethercat_* ROS packages are NOT built yet. Our fork hardcodes
+# NOT built yet. recipes/libethercat/recipe.yaml says what libethercat needs
+# first. For the ethercat_* ROS packages, our fork hardcodes
 # ETHERLAB_DIR=/usr/local/etherlab, and it puts that path into the
 # INTERFACE_INCLUDE_DIRECTORIES of its exported CMake targets. A consumer then
 # stops at the generate step with "includes non-existent path
@@ -23,9 +21,8 @@ recipes/libethercat
 # libethercat under $PREFIX. Then move the pin in the manifests, and uncomment
 # these lines.
 #
-# ethercat_manager stays out for a second reason, and it has no manifest. Its
-# source calls ::close without an include of <unistd.h>, so it does not compile.
-# No product uses it.
+# ethercat_manager has no manifest, because no product uses it.
+# recipes/libethercat
 # deps/ethercat_interface
 # deps/ethercat_msgs
 # deps/ethercat_driver
@@ -36,12 +33,13 @@ recipes/libethercat
 # --- MuJoCo simulation ---
 # mujoco_ament downloads the MuJoCo archive during the build, so the build needs
 # network access. rattler-build permits this.
-deps/mujoco_ament
+recipes/mujoco_ament
 deps/mujoco_sim_ros2
 deps/mujoco_ros2_control
 
 # --- robot description ---
 # TEMPORARY HOME. We author lite_description. By the rule in README.md it
 # belongs to Berkeley-Humanoids/Lite-Description. It stays here until that
-# repository can publish it. A move before then would leave it unpublished.
-deps/lite_description
+# repository can publish it. Not built until its package.xml has a version after
+# 0.5.0: the 0.5.0 in the channel has other content. Then move rev too.
+# deps/lite_description

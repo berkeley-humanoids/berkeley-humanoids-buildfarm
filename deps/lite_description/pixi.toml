@@ -1,6 +1,6 @@
 [package.build.source]
 git = "https://github.com/Berkeley-Humanoids/Lite-Description.git"
-branch = "main" # Our fork. Raise its package.xml version when you patch it.
+rev = "a1306a25af6e28e5d5c72745255cf7d40073f444"  # branch: main
 
 [package.build.backend]
 name = "pixi-build-ros"

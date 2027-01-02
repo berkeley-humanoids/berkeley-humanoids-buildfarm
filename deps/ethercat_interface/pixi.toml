@@ -17,7 +17,7 @@ distro = "jazzy"
 # colcon hides this gap, because colcon supplies a full ROS environment. A
 # conda build environment holds only the declared dependencies.
 #
-# recipes/libethercat builds libethercat, and packages.txt builds it first.
+# recipes/libethercat builds libethercat.
 #
 # The upstream hardcoded ETHERLAB_DIR=/usr/local/etherlab still needs a patch.
 # These dependencies make the package compile, because conda puts

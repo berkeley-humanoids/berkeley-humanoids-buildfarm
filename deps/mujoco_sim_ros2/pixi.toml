@@ -1,6 +1,6 @@
 [package.build.source]
 git = "https://github.com/Berkeley-Humanoids/mujoco_sim_ros2.git"
-branch = "main" # Our fork. Raise its package.xml version when you patch it.
+rev = "ebefa38194bfe84aa947cb1fa5606068c2088425"  # branch: main
 
 [package.build.backend]
 name = "pixi-build-ros"
